@@ -48,6 +48,8 @@ jobs:
 
       - name: Configure and Build sunshine.exe
         run: |
+          sed -i 's/(const char \*) asn1->data, (std::size_t) asn1->length/(const char *) ASN1_STRING_get0_data(asn1), (std::size_t) ASN1_STRING_length(asn1)/g' src/crypto.cpp
+          sed -i 's/X509_NAME_add_entry_by_txt(name,/X509_NAME_add_entry_by_txt(const_cast<X509_NAME *>(name),/g' src/crypto.cpp
           cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_DOCS=OFF -DBUILD_TESTS=OFF
           cmake --build build --target sunshine
 
